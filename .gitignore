@@ -44,6 +44,7 @@ Thumbs.db
 /data/*.png
 /data/*.jpeg
 /data/*.webp
+*.jpg
 
 # Large files
 *.zip
