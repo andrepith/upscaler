@@ -84,16 +84,3 @@ curl -X POST http://localhost:8000/api/upscale \
 ```
 
 ---
-
-## 🧩 Coming Soon (Optional Ideas)
-
-* Upload + preview UI
-* Real-time enhancement
-* Batch image support
-
-```
-
----
-
-Let me know once you've saved this and are ready for the **final Hugging Face Space config** step (`Dockerfile` + `.gitattributes` check + push instructions).
-```
