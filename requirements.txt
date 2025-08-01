@@ -7,3 +7,4 @@ requests
 realesrgan
 numpy==1.26.4
 basicsr
+python-multipart
