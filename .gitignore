@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+*.env
+
+# Jupyter
+.ipynb_checkpoints
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Model and checkpoints
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+
+# Logs
+*.log
+
+# VSCode
+.vscode/
+
+# Hugging Face cache
+~/.cache/huggingface/
+
+# PyInstaller
+*.spec
+
+# Data
+/data/*.jpg
+/data/*.png
+/data/*.jpeg
+/data/*.webp
+
+# Large files
+*.zip
+*.tar.gz
+
+# LFS pointer files if not tracked
+*.lfs
+
+# Pydantic/mypy
+.mypy_cache/
+.pyre/
+
+# Virtualenv
+.venv/
+venv/
+ENV/
+env/
+
+# Test outputs
+tests/__pycache__/
