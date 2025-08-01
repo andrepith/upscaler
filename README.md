@@ -1,86 +1,31 @@
-
-````markdown
 ---
 title: Image Upscaler API
-emoji: 🔼
-colorFrom: blue
-colorTo: indigo
+emoji: 🔍
+colorFrom: indigo
+colorTo: purple
 sdk: docker
 pinned: false
+app_file: app.py
 ---
 
-# 🔼 Image Upscaler API (RealESRGAN_x4plus)
+# 🔍 Image Upscaler API
 
-This Space provides an **image upscaling API** using `RealESRGAN_x4plus`, designed to enhance low-resolution images with high-quality details — no GPU required. Perfect for restoring or improving photo quality.
+A FastAPI service to upscale low-resolution images using [RealESRGAN_x4plus](https://github.com/xinntao/Real-ESRGAN). Deployed on Hugging Face Spaces (CPU-only).
 
-### ✅ Features
+## 🚀 Usage
 
-- Model: [RealESRGAN_x4plus](https://github.com/xinntao/Real-ESRGAN)
-- CPU-only (free tier compatible)
-- REST API via FastAPI
-- Accepts `.jpg`, `.png` images
-- Returns upscaled JPEG image
+1. Send a POST request to `/upscale` endpoint:
+   - `image`: image file (form-data)
+   - or `image_url`: public image URL (string)
 
----
+2. Returns the upscaled image as `image/jpeg`.
 
-## 🚀 API Usage
+## 🧠 Model
 
-### 🔁 POST `/api/upscale`
+- RealESRGAN_x4plus (pretrained model for general image super-resolution)
+- Processed via `basicsr` + `realesrgan` pipelines
 
-**Request:**
-```bash
-curl -X POST https://<your-space-id>.hf.space/api/upscale \
-  -F "file=@your_image.jpg" \
-  --output upscaled.jpg
-````
+## 🐳 Deployment
 
-**Response:**
+Uses Docker SDK (FastAPI + Uvicorn + model + dependencies) on Hugging Face Spaces.
 
-* Returns `image/jpeg` content
-* You can save it directly via `--output`
-
----
-
-## 🛠️ Folder Structure
-
-```
-image_upscaler_api/
-├── app.py
-├── model/
-│   ├── loader.py
-│   └── inference.py
-├── api/
-│   └── routes.py
-├── utils/
-│   └── image_io.py
-├── config/
-│   └── settings.py
-├── requirements.txt
-├── README.md
-└── .gitattributes
-```
-
----
-
-## 🧠 Model Credits
-
-* [Real-ESRGAN GitHub](https://github.com/xinntao/Real-ESRGAN)
-* Modified for FastAPI and Hugging Face CPU deployment
-
----
-
-## 🧪 Test Locally
-
-```bash
-uvicorn app:app --reload
-```
-
-Then test via:
-
-```bash
-curl -X POST http://localhost:8000/api/upscale \
-  -F "file=@data/sample.jpg" \
-  --output output.jpg
-```
-
----

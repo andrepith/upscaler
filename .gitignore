@@ -1,67 +1,35 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 *.so
 *.egg
 *.egg-info/
 dist/
 build/
 
-# Environment
-.env
-*.env
+# Virtual environments
+.venv/
+venv/
+env/
 
-# Jupyter
-.ipynb_checkpoints
-
-# OS files
+# OS junk
 .DS_Store
 Thumbs.db
 
-# Model and checkpoints
-*.pth
-*.pt
-*.ckpt
-*.onnx
-*.h5
-
-# Logs
-*.log
-
-# VSCode
+# VS Code / IDE
 .vscode/
+.idea/
 
-# Hugging Face cache
-~/.cache/huggingface/
+# Logs and temp
+*.log
+*.tmp
+*.bak
 
-# PyInstaller
-*.spec
-
-# Data
-/data/*.jpg
-/data/*.png
-/data/*.jpeg
-/data/*.webp
+# Model cache/output
 *.jpg
+*.png
+output/
+data/sample.jpg
 
-# Large files
-*.zip
-*.tar.gz
-
-# LFS pointer files if not tracked
+# Git LFS metadata (optional to ignore staging conflicts)
 *.lfs
-
-# Pydantic/mypy
-.mypy_cache/
-.pyre/
-
-# Virtualenv
-.venv/
-venv/
-ENV/
-env/
-
-# Test outputs
-tests/__pycache__/
