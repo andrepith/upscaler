@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi.responses import StreamingResponse
 from PIL import Image
 from io import BytesIO
 from model.inference import upscale_image
@@ -20,10 +21,7 @@ async def upscale_image_api(file: UploadFile = File(...)):
         upscaled.save(buffer, format="JPEG")
         buffer.seek(0)
 
-        return {
-            "message": "Image upscaled successfully",
-            "size": upscaled.size
-        }
+        return StreamingResponse(buffer, media_type="image/jpeg")
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
